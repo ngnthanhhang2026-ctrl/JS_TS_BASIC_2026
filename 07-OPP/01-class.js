@@ -23,9 +23,10 @@ gioiThieu(){
 gioiThieuArroow = () => {
     console.log(`${this.hoTen}, ${this.tuoi} tuoi`, `${this.truongHoc}`, `${this.trangThai}`  );
 }
+}
 //Cách 1 constructor có tham số
 let hv1 = new HocVien("Nguyen Van A", 20);
-hv1.gioiThieu();
+ hv1.gioiThieu();
 console.log(hv1.gioiThieu);//Nguyen Van A, 20 tuoi FPT Polytechnic Đang học
 
 let hv2 = new HocVien("Nguyen Van B", 21);
@@ -64,5 +65,3 @@ class TestConfig{
 
     let trangLogin = new LoginPage();
     console.log(trangLogin.url, trangLogin.txtEmail, trangLogin.btnLogin);//https://example.com/login #email button[type='submit']
-
-    class Hoc
