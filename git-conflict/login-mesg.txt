@@ -1,1 +1,1 @@
-msg= dang nhap thanh cong tu nhanh demo
+msg= dang nhap thanh cong tu nhanh main
