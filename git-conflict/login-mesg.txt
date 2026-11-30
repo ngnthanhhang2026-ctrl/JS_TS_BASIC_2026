@@ -1,1 +1,1 @@
-msg= login thanh cong
+msg= dang nhap thanh cong tu nhanh demo
