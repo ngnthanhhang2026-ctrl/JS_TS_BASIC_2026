@@ -1,3 +1,4 @@
-Git pull de keo code moi nhat ve local
-git fetch lay thong tin su thay doi
-git push
+git checkout main
+git checkout: chuyen sang 1 nhanh khac
+
+toi da code xong nhanh moi
