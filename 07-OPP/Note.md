@@ -1,0 +1,90 @@
+OOP và class
+
+object 
+hocsinh A {
+    ten: ...
+    tuoi: ...
+}
+
+hocsinh B {
+    ten: ...
+    tuoi: ...
+}
+
+Class nhà máy đúc khuôn
+class -> bản vẽ thiết kế: là tờ giấy vẽ sơ đồ nhà trên đó có ghi: nhà có mấy cửa sổ, màu sơn là gì...
+Object: ngôi nhà thực tế: từ 1 bản thiết kế  -> thuê thowj xây lên 100 ngôi  nhà thật
+
+Mỗi ngôi nhà dc gọi là 1 object hay instance/thực thể
+
+Nhà số 1 sơn màu xanh, nhà số 2 sơn màu đỏ... nhưng cấu trúc giống hệt nhau
+
+Cú pháp cốt lõi
+ 1 class có 2 thành phần chính
+ + thuộc tính
+ + phương thức
+
+ tên class bắt buộc viết hoa chữ cái đầu tiên để phân biệt vs các biến thông thường
+
+ Ví dụ: HocVien, LoginPage, ShoppingCart
+
+ Khai báo thuộc tính trong class
+  có 2 cách
+  Cách 1: gán trong constructor(); -> cú pháp là this.ten = giá trị 
+  vị trí nằm trong hàm constructor() -> khi nào dùng: khi giá trị phụ thuộc vào tham số truyền vào
+
+  Cách 2: Class field
+  Khai báo thuộc tính bên ngoài constructor() -> tên = giaTri (không cần this)
+  Ngay đầu class trước constructor -> khi giá trị cố điịnh không thay đổi theo object
+
+  NGUYÊN TẮC VÀNG
+  Mọi thuộc tính đều nên khai báo ở class field trước
+   Constructor chỉ dùng để gán lại giá trị cho những  thuộc tính cần nhận tham số từ bên ngoài
+   nếu class không cần nhận tham số, không cần gán lại giá trị, không cần chạy logic khởi tạo -> thì có thể bỏ constructor()
+
+   Luồng tạo 1 object từ class
+   ví dụ: Khi mình gọi 
+   //B1 lệnh new sẽ tạo ra 1 object rỗng {} và gán this cho nó
+   let hv = new HocVien("a",10)
+   //B2: class fields chạy trước   - gán  giá trị cố định vào object
+
+   //Bước 3: constructor chạy xong gán lại giá trị động từ thamn số truyền vào
+
+   CONSTRUCTOR() - trái tim của class
+   là 1 hàm đặc biệt trong class
+   Có đặc điểm:
+   1.Tự động chạy: dc js gọi ngay lập tức mỗi khi bạn dừng từ khóa new để tạo object mới -> không bao h phải gọi tay
+    2. Mỗi class chi có duy nhất 1 CONSTRUCTOR
+3. Đặc điểm chính: gán lại giá trị ban đầu cho các thuộc tính (this..xxx) của object đang đc tạo ra. Nói cách khác là bước lắp ráp linh kiện cho ngôi nhà
+
+
+PHƯƠNG THỨC (METHOD) : HÀNH ĐỘNG CỦA OBJECT 
+Những object có hàm, để miêu tả hành động mà object thực hiện khi được tạo ra từ class
+
+this sử dụng trong method chính là object hiện tại  (ngôi nhà đang gọi hàm  -> tham chiếu bài cũ)
+
+có 2 cách viết method 
+
+class ViDu {
+    //method thường khuyến nghị nên dùng
+    chaoHoi(){
+
+    }
+
+
+//arrow function  gán vào class field
+tamBiet = () =>{}
+
+}
+
+method thường
+phụ thuộc vào ai gọi
+bộ nhớ dùng chung 1 bản cho mọi object  (tiết kiệm resource)
+kế thừa: class con có thể overwrite
+
+arrow function 
+this: luôn khóa cứng vào object (không bao h lạc)
+bộ nhớ; mỗi object tạo ra 1 bản riêng (tốn hơn)
+kế thừa: class con không thẻ override
+
+QUY TẮC: Mặc định luôn dùng method thường, chỉ dùng arrow khi mình biết chắc chắn method đó sẽ bị tách ra khỏi object để truyền vào hàm khác (callback  function)
