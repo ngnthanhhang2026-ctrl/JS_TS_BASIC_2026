@@ -230,8 +230,25 @@ function chayKiemThu(trang) {
       console.log(`Kết thúc kiểm thử `);
 }
 
-chayKiemThu(new BasePage5()); // In ra: Dùng con lăn để cuộn trang 500px
+chayKiemThu(new BasePage5()); // In ra: Bắt đầu kiểm thử  - Dùng con lăn để cuộn trang 500px - Kết thúc kiểm thử 
 
-chayKiemThu(new MobilePage5()); // In ra: Dùng tay để cuộn trang 500px
+chayKiemThu(new MobilePage5()); // In ra: Bắt đầu kiểm thử  - Dùng tay để cuộn trang 500px - Kết thúc kiểm thử 
+chayKiemThu(new TabletPage5()); // In ra: Bắt đầu kiểm thử  - Dùng 2 ngóntay để cuộn trang 500px - Kết thúc kiểm thử 
 
-chayKiemThu(new TabletPage5()); // In ra: Dùng 2 ngóntay để cuộn trang 500px
+
+//4 abstract class - class trừu tượng
+
+class PaymentGateway {
+    //có nheiefu logic phức tạp
+    doiTheNganHang() {};
+    nhapOTP(){};
+    }
+
+    // tính trừu tượng của class-> phơi bày duy nhất 1 nút bấm hoặc 1 tính năng cho User
+    // ví dụ 
+    thanhToannNhanh(numberCard, OTP){
+        this.doiTheNganHang;
+        this.nhapOTP
+    }
+
+    

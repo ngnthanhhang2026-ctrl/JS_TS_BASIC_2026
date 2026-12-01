@@ -56,6 +56,7 @@ let loginCases = [
 ];
 
 class BaseSuite {
+    tenSuite = "";
     constructor(tenSuite) {
         this.tenSuite = tenSuite;
     }

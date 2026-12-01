@@ -155,3 +155,43 @@ Cần xác định gọi super trước hay sau logic riêng
 QUY TẮC NHANH CHO NG MỚI
 nếu muốn thay cách làm : override
 Muốn giữ quy trình chuẩn + thêm bước riêng : extends
+
+style function hoặc procedural style
+
+4.2 Tính chất đóng gói ()
+
+Địng nghĩa: đóng gói là việc giấu kín dữ liệu nhạy cảm sâu bên trong class
+Bên ngoài chỉ được thap tác qua các hàm dc cung cấp sẵn
+
+private field - thuộc tính bảo mật
+dùng dấu # trước tên thuộc tính -> biến nó thành private, bên ngoài k thể động vào
+
+Có nhiều cách để sửa prive field
+
+Nếu cần đọc hoặc sửa private field có kiểm soáy, sẽ có các cách
+Cách1: getter/setter (từ khóa)
+Cacsh2: viết hàm thường
+
+
+4.3 Tính đa hình: cùng 1 lệnh nhưng có nhiều cách làm
+Địng nghĩa, cho phép class con ghi đè hoặc thay đổi phương thức của class cha
+
+Kế thừa: 
+Trọng tâm: Con nhận lại tài sản của cha
+Đa hình
+Trọng tâm: cùng 1 lệnh có nhiều cách chạy
+Câu hỏi: Gọi cùng hàm, ai chạy kiểu nào?
+=> Đa hình bạn không cần viết đang cầm loại object nào -> cứ gọi hàm là nó tự chạy đúng
+
+
+
+4.4 Tính trừu tượng abstraction
+
+Địng nghĩa: trừu tượng hóa là việc che giấu đi sự phức tạp cảu hệ thống, chỉ phơi ra những giao diện (hàm, tính nanwg) đơn giản nhất, dễ hiểu nhất cho user
+JS thuần không có từ khóa abstract, tính trừu tượng của JS chủ yếu là 1 tư duy thiết kế để kết hợp vs tính đóng gói
+
+## Phân biệt trừ tượng và đóng gói
+Đóng gói = giấu dữ liệu, giấu biến
+Trừu tượng = giấu logic phức tạp , k cần biết bên trong làm gì -> cứ bấm bút là chạy -- giấu cách hoạt động
+
+
