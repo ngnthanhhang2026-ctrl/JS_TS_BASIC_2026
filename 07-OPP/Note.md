@@ -88,3 +88,5 @@ bộ nhớ; mỗi object tạo ra 1 bản riêng (tốn hơn)
 kế thừa: class con không thẻ override
 
 QUY TẮC: Mặc định luôn dùng method thường, chỉ dùng arrow khi mình biết chắc chắn method đó sẽ bị tách ra khỏi object để truyền vào hàm khác (callback  function)
+
+//This trong class

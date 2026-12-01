@@ -65,3 +65,96 @@ class TestConfig{
 
     let trangLogin = new LoginPage();
     console.log(trangLogin.url, trangLogin.txtEmail, trangLogin.btnLogin);//https://example.com/login #email button[type='submit']
+//This trong class
+//TH1 this ở trong constructor => chính là 1 object đang được tạo
+
+class HocVien3{
+    hoten = ""
+    
+    constructor(ten){
+        //this = object mớid dang được lệnh new tạo ra
+        this.hoten = ten;
+        console.log(this);
+        
+    }
+}
+
+let hv3 = new HocVien3("neko");
+console.log(hv3);
+
+//TH2: this ở trong method => Obketc đang gọi method đó
+
+class LoginPage2{
+    url = "/login";
+
+    moTrang(){
+        //this = Object đang  đứng trước dấu chấm
+        console.log(`Mo trang ${this.url}`);
+        
+    }
+}
+
+
+let trang2 = new LoginPage2();
+trang2.moTrang();
+console.log(trang2.moTrang);//Mo trang /login
+
+
+//TH3 This bị mất khi nó nằm trong callback (hàm thường)
+
+class DashboardPage{
+tieuDe = "trangChu";
+
+taiDuLieu(){
+    setTimeout(function(){
+        //thiskhoong cofn laf object DashboardPage
+        console.log(`Tai du lieu cho ${this.tieuDe}`);
+    }, 1000);
+}}
+
+let dashboard = new DashboardPage();
+dashboard.taiDuLieu();//Tai du lieu cho undefined  (TH nafy ophari dung arrow function de khong bi mat this function)
+
+class GioHangDemo{
+    tenCuaHang = "Neko Shop";
+    sanPham = ["Ao", "Quan", "Giay"];
+
+    inHoaDon(){
+        this.sanPham.forEach((sp) => {
+            //this = undefined
+            console.log(`Cua hang ${this.tenCuaHang} ban ${sp}`);
+        });
+}}
+
+let gioHang1 = new GioHangDemo();
+gioHang1.inHoaDon();
+
+// Cua hang Neko Shop ban Ao
+// Cua hang Neko Shop ban Quan
+// Cua hang Neko Shop ban Giay
+
+//this trong arrow function -> nó mượn this của scope bên ngoài nó, không bị mất this như function thường
+
+//Tách method
+
+class CheckoutPage{
+    url = "/checkout";
+    //hàm thường
+    moTrangHamThuong(){
+        console.log(`Mo trang ${this.url}`);
+    }
+
+    //arrow function
+    moTrangArrow = () => {
+        console.log(`Mo trang ${this.url}`);
+    }}
+
+    let checkout = new CheckoutPage();
+    checkout.moTrangHamThuong();//Mo trang /checkout
+    checkout.moTrangArrow();//Mo trang /checkout
+
+    //Tách method ra khỏi instance object
+    let hamThuongBiTach = checkout.moTrangHamThuong;
+    let hamArrowBiTach = checkout.moTrangArrow; 
+    hamArrowBiTach();//Mo trang /checkout
+    hamThuongBiTach();//Mo trang undefined
