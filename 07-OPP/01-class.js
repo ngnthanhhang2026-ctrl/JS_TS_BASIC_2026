@@ -156,5 +156,15 @@ class CheckoutPage{
     //Tách method ra khỏi instance object
     let hamThuongBiTach = checkout.moTrangHamThuong;
     let hamArrowBiTach = checkout.moTrangArrow; 
+
+    function truyenVaoCallback(callback){
+        callback();
+    
+    }
+    truyenVaoCallback(hamThuongBiTach);//Mo trang undefined
+    truyenVaoCallback(hamArrowBiTach);//Mo trang /checkout
     hamArrowBiTach();//Mo trang /checkout
     hamThuongBiTach();//Mo trang undefined
+
+
+   

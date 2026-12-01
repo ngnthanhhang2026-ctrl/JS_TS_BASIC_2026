@@ -1,0 +1,237 @@
+// thuộc tính của OOP
+// 1. Tính kế thừa
+//class cha
+class BasePage{
+    header = "#thanhMenuTrenCung";
+
+    bamNutTrangChu(){   
+        console.log(`Đã click nút Home trên thanh ${this.header}`);
+}
+    chupManhHinh(tenFile){
+        console.log(`Đã chụp màn hình trang ${tenFile}.png`);
+    }
+}
+
+//class con
+class LoginPage extends BasePage{
+    nutDangNhap = '#loginButton';
+    
+dienMatKhau( ){
+    console.log(`Đã gõ mật khẩu`);
+    this.chupManhHinh("Sau khi điền password");
+}}
+
+let trangDangNhap = new LoginPage();
+trangDangNhap.bamNutTrangChu();//Đã click nút Home trên thanh #thanhMenuTrenCung
+trangDangNhap.dienMatKhau();//Đã gõ mật khẩu
+trangDangNhap.chupManhHinh("Sau khi điền password");//Đã chụp màn hình trang Sau khi điền password.png
+
+ //super()
+    //TH1: Không cần truyền j, cũng k cần viết constructor ở con
+    // Khi class cha không cần dữ liệu bên ngoài, hoặc cha có constructor nhưng có giá trị mặc định, thì con không cần viết constructor,
+    //  nó sẽ tự động gọi super() để kế thừa constructor của cha
+
+
+    //TH2: Con cần truyền dữ liệu cho cha, thì con phải viết constructor và gọi super() với tham số tương ứng
+
+    //class cha
+
+    class BasePage2{
+    url = "";
+    constructor(url){
+        this.url = url;
+    }
+       moTrang(){
+        console.log(`Mở trang ${this.url}`);
+    }
+}
+
+//class con
+class LoginPage2 extends BasePage2{
+   
+    nutDangNhap = '#loginButton';
+    constructor(url){
+        super("/login");
+    }
+   
+}
+
+let loginPage = new LoginPage2();
+loginPage.moTrang();//Mở trang /login
+
+//TH3: con nhận 1 tham số, truyền cho cha 1 tham số
+//
+class BasePage3{
+    url = "";
+    constructor(url){
+        this.url = url;
+    }
+       moTrang(){
+        console.log(`Mở trang ${this.url}`);
+    }
+}
+
+
+class LoginPage3 extends BasePage3 {
+      nutDangNhap = '#loginButton';
+      constructor(url){
+        super(url);
+    }
+}
+let loginPage3 = new LoginPage3("/login");
+loginPage3.moTrang();//Mở trang /login
+
+//override và extend
+
+class BasePage4{
+   chupManhHinh(url){
+        console.log(`Đã chụp màn hình trang ${url}`);
+    }
+}
+
+//class con
+class MobilePage extends BasePage4{
+    //ghi đè hoàn toàn method của cha (override)
+    chupManhHinh(tenFile){
+        console.log(`Đã chụp màn hình trang ${this.tenFile} trên mobile`);
+    }
+}   
+
+let mobile = new MobilePage();
+mobile.chupManhHinh("123");//Đã chụp màn hình trang 123 trên mobile
+
+//extend - giữ nguyên hàm cha  - thêm logic - gọi super.tenHamCha()
+class ScreenPage extends BasePage4 {
+    chupManhHinh(tenFile){
+        //gọi hàm cha truớc
+        super.chupManhHinh(tenFile);
+        //thêm logic rieeng của con
+        console.log(`Đã chụp màn hình nguyên trang Screen ${tenFile}`);
+    } 
+    }
+
+    let screen = new ScreenPage();//
+    screen.chupManhHinh("lỗi đăng nhập ");//Đã chụp màn hình trang lỗi đăng nhập    
+
+
+    //Tc đóng gói
+    class ApiClient{
+        //private fields
+        #scretetoken = "abc123"; // thuộc tính private
+        #baseUrl = "https://api.example.com"; // thuộc tính private
+        publicField = "This is a public field"; // thuộc tính public
+        //public method
+        getData(endpoint) {
+            console.log(`Gọi API ${this.#baseUrl}${endpoint} với token ${this.#scretetoken}`);
+            // Logic để gọi API
+        }
+    }
+
+    let api = new ApiClient();
+    api.getData("/users"); // Gọi API https://api.example.com/users với token abc123
+    //console.log(api.#scretetoken); // Lỗi: Không thể truy cập thuộc tính private      
+    //console.log(api.#baseUrl); // Lỗi: Không thể truy cập thuộc tính private
+   // api.#scretetoken = "newToken"; // Không thể thay
+    api.publicField = "Updated public field"; // Có thể thay đổi thuộc tính public
+    console.log(api.publicField); // In ra: Updated public field
+
+
+    class TestConfig {
+        #timeOut = "15000";
+        #browser = "chrome";
+        getTimeOut() {
+            return this.#timeOut;
+        }
+    
+    //setter - ghi giá trị cho thuộc tính private
+        set timeOut(newTimeOut){
+            if (typeof newTimeOut !== "number" || newTimeOut <= 0) {
+                console.error("Giá trị timeOut phải là một số dương");
+                return;
+            }
+            this.#timeOut = newTimeOut;
+            console.log(`Đã cập nhật timeOut thành ${this.#timeOut}`);
+        }
+
+        get browser() {
+            return this.#browser;
+        }
+
+        set browser(newBrowser) {
+            let allowedBrowsers = ["chrome", "firefox", "safari", "edge"];
+            if (!allowedBrowsers.includes(newBrowser)) {
+                console.error("Trình duyệt không được hỗ trợ");
+                return;
+            }
+            this.#browser = newBrowser;
+            console.log(`Đã cập nhật trình duyệt thành ${this.#browser}`);
+        }
+    }
+      let config = new TestConfig();
+      console.log(config.timeOut); // In ra: 15000
+      config.timeOut = 20000; // Cập nhật timeOut thành 20000
+      console.log(config.timeOut); // In ra: 20000
+      config.timeOut = "123"; // Lỗi: Giá trị timeOut phải là một số dương
+      console.log(config.timeOut); // In ra: 20000
+
+
+      console.log(config.browser); // In ra: chrome
+      config.browser = "firefox"; // Cập nhật trình duyệt thành firefox
+      console.log(config.browser); // In ra: firefox
+      config.browser = "opera"; // Lỗi: Trình duyệt không được hỗ trợ
+
+
+      //Dùng hàm thường để lấy giá trị private
+      console.log(config.getTimeOut());// In ra: 20000
+      console.log(config.browser);// In ra: firefox
+
+    //TÍNH ĐA HÌNH
+    class BasePage5 {
+    
+        cuonTrang() {
+            console.log(`Dùng con lăn để cuộn trang 500px`);
+    
+        }
+    }
+
+    class MobilePage5 extends BasePage5 {
+        cuonTrang() {
+            console.log(`Dùng tay để cuộn trang 500px`);
+        }
+    }
+
+    class TabletPage5 extends BasePage5 {
+        cuonTrang() {
+            console.log(`Dùng 2 ngóntay để cuộn trang 500px`);
+        }}
+    
+    let trangWeb = new BasePage5();
+    let trangMobile = new MobilePage5();
+    let trangTablet = new TabletPage5();
+    trangWeb.cuonTrang(); // In ra: Dùng con lăn để cuộn trang 500px
+    trangMobile.cuonTrang(); // In ra: Dùng tay để cuộn trang 500px 
+    trangTablet.cuonTrang(); // In ra: Dùng 2 ngóntay để cuộn trang 500px
+
+    //Sức mạnh của đa hình; Gọi cùng 1 hàm nhưng thực thi khác nhau dựa trên đối tượng cụ thể
+    
+    let danhSachTrang = [new BasePage5(), new MobilePage5(), new TabletPage5()];
+//cùng 1 lệnh cuonTrang => nhưng thực thi khác nhau dựa trên đối tượng cụ thể, object khác nhau hành xử khác nhau
+
+danhSachTrang.forEach((trang) => {
+    trang.cuonTrang();
+});
+
+
+// ví dụ viết 1 hàm nhận bất kỳ class nào đều hoạt động với class đó
+
+function chayKiemThu(trang) {
+    console.log(`Bắt đầu kiểm thử `);
+    trang.cuonTrang();
+      console.log(`Kết thúc kiểm thử `);
+}
+
+chayKiemThu(new BasePage5()); // In ra: Dùng con lăn để cuộn trang 500px
+
+chayKiemThu(new MobilePage5()); // In ra: Dùng tay để cuộn trang 500px
+
+chayKiemThu(new TabletPage5()); // In ra: Dùng 2 ngóntay để cuộn trang 500px

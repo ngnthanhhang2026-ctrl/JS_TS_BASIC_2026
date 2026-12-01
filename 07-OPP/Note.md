@@ -77,7 +77,7 @@ tamBiet = () =>{}
 
 }
 
-method thường
+method thường (short-hand) khuyên dùng
 phụ thuộc vào ai gọi
 bộ nhớ dùng chung 1 bản cho mọi object  (tiết kiệm resource)
 kế thừa: class con có thể overwrite
@@ -89,4 +89,69 @@ kế thừa: class con không thẻ override
 
 QUY TẮC: Mặc định luôn dùng method thường, chỉ dùng arrow khi mình biết chắc chắn method đó sẽ bị tách ra khỏi object để truyền vào hàm khác (callback  function)
 
-//This trong class
+//`This` trong class
+This trong object là người gọi hàm
+Trong class, nguyên tắc hoạt động của this cũng tương tự
+
+Arrow function giải quyết được hết vấn đề của chúng ta?
+- Có nên dùng arrow function cho tất cả method của class hay không?
+- Câu trả lời là không nên
+
+Điểm mấu chốt là 
+-Arroww trong class field: khóa this theo object dc tạo ra bởi new
+-Method thường : nằm trên propotype tức là nằm trong kho method chung của class
+
+
+//tạo 1 class tên là ProductPage cho trang sản phẩm
+//với thuộc tính
+//txtTenSp = '#productName'
+//txtGia = '#price'
+//btnGioHang  = '#btncart'
+//modalThongBao ='.notification'
+//method themSanPham(ten,gia)
+//-> in ra gõ tên gõ giá, click thêm
+//method kiemTraThongBao(); in ra model thông báo
+
+//flowMethod thucHienVaKiemTra(ten,Gia) gọi 2 hàm bên trên
+
+** 4 trụ cột của OOP (hướng đối tượng)
+
+class -> thợ xây
+để lên trình độ kiến trúc sư => thiết kế ra dc framework mượt mà 
+dễ bảo trì , phải hiểu được 4 thuộc tính của OOP
+
+4.1 kế thừa
+JS cho phép 1 class mới (Class con) nhận lại toàn bộ thuộc tính và phuowngh thức của class đã tồn tại (Class cha)
+-> bằng từ khóa extend() và super()
+Tính thừa kế giúp loại bỏ hoàn toàn code trùng lặp (DRY)
+
+Ứng dụng: tạo ra 1 trang nền (base page)
+mọi trang đều có chùm thao tác moTrang(), click(), cuonChuot()
+- ta gom hết vào class cha
+- khi con thừa kế không cần khai báo lại 
+
+super() - truyền tham số cho cha
+Nếu constructor của cha nhận tham số
+con sẽ rơi vào vài tình huống hay gặp
+
+override và extend : ghi đè và mở rộng
+
+con có thể viết lại hoặc mở rộng hàm của cha. 2 cách này khác nhau hoàn toàn
+
+override toàn quyền kiểm soát logic của con., k bị ràng buộc bởi cha
+nên dùng khi nào: khi hành vi của cha không còn phù hợp vs con
+ví dụ: mobile page cần cách chụp khác basepage
+Cẩn thận dễ làm mất logic chung như log, validate, chờ trang load..
+nếu logic đó đang nằm ở cha
+
+
+Extends: tái sử dụng logic chuẩn của cha, vẫn thêm logic của con dc, tránh lặp code DRY
+Dùng khi nào: dùng khi mà hành vi của cha vaxnn đúng, con  chỉ thêm bước sau đó
+Ví dụ: vẫn chụp màn hình như basepage nhưng sau khi chụp xong -> upload lên cloud
+Cẩn thận:  NHỚ GỌI supper().tenHam
+Cần xác định gọi super trước hay sau logic riêng
+
+
+QUY TẮC NHANH CHO NG MỚI
+nếu muốn thay cách làm : override
+Muốn giữ quy trình chuẩn + thêm bước riêng : extends
